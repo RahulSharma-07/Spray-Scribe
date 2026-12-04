@@ -45,7 +45,6 @@
     "nodemailer": "^7.0.0",
     "openai": "^4.89.1",
     "prisma": "^6.5.0",
-    "razorpay": "^2.9.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.5.2",

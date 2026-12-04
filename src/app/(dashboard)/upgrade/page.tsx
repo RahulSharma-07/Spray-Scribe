@@ -58,8 +58,8 @@ export default function UpgradePage() {
   const { data: session } = useSession();
   const currentPlan = ((session?.user as any)?.plan ?? "FREE") as string;
 
-  const handleSelectPlan = (planKey: string) => {
-    router.push(`/checkout?plan=${planKey}`);
+  const handleSelectPlan = (_planKey: string) => {
+    router.push("/checkout");
   };
 
   return (
@@ -74,7 +74,7 @@ export default function UpgradePage() {
           Choose the right plan
         </h1>
         <p className="text-gray-400 text-base max-w-md mx-auto">
-          Select a plan below. You'll be taken to the checkout page where you can apply a coupon code.
+          Select a plan below. Contact us to get started.
         </p>
       </div>
 
