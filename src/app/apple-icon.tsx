@@ -11,17 +11,16 @@ export default function AppleIcon() {
         style={{
           width: 180,
           height: 180,
-          borderRadius: 40,
-          background: "linear-gradient(135deg, #14b8a6 0%, #0d9488 50%, #0f766e 100%)",
+          borderRadius: 38,
+          background: "linear-gradient(135deg, #14b8a6 0%, #0d9488 60%, #0f766e 100%)",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        {/* Background glow */}
+        {/* Glow */}
         <div
           style={{
             position: "absolute",
@@ -30,48 +29,90 @@ export default function AppleIcon() {
             width: 120,
             height: 120,
             borderRadius: "50%",
-            background: "rgba(45, 212, 191, 0.25)",
+            background: "rgba(45,212,191,0.3)",
             filter: "blur(30px)",
           }}
         />
-        {/* Grid pattern */}
+
+        {/* Pen body — large diagonal white shape */}
         <div
           style={{
             position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-            backgroundSize: "20px 20px",
+            top: 28,
+            left: 34,
+            width: 112,
+            height: 112,
+            display: "flex",
+          }}
+        >
+          {/* Pen using CSS triangle + rectangle */}
+          <div
+            style={{
+              width: 0,
+              height: 0,
+              borderStyle: "solid",
+              borderWidth: "0 60px 60px 0",
+              borderColor: "transparent rgba(255,255,255,0.95) transparent transparent",
+              position: "absolute",
+              top: 0,
+              left: 0,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              right: 0,
+              width: 65,
+              height: 30,
+              background: "rgba(255,255,255,0.9)",
+              borderRadius: 2,
+              transform: "rotate(-45deg)",
+            }}
+          />
+        </div>
+
+        {/* Sparkle circle top-right */}
+        <div
+          style={{
+            position: "absolute",
+            top: 34,
+            right: 28,
+            width: 14,
+            height: 14,
+            borderRadius: "50%",
+            background: "rgba(255,255,255,0.95)",
           }}
         />
-        {/* Main icon */}
         <div
           style={{
-            fontSize: 90,
-            lineHeight: 1,
-            filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.3))",
-            zIndex: 1,
+            position: "absolute",
+            top: 28,
+            right: 22,
+            width: 26,
+            height: 26,
+            borderRadius: "50%",
+            border: "2px solid rgba(255,255,255,0.4)",
           }}
-        >
-          ✍️
-        </div>
-        {/* Dots accent */}
+        />
+
+        {/* Three dots at bottom */}
         <div
           style={{
+            position: "absolute",
+            bottom: 18,
             display: "flex",
-            gap: 6,
-            marginTop: 12,
-            zIndex: 1,
+            gap: 8,
           }}
         >
-          {[0, 1, 2].map((i) => (
+          {["rgba(255,255,255,0.9)", "rgba(255,255,255,0.5)", "rgba(255,255,255,0.3)"].map((color, i) => (
             <div
               key={i}
               style={{
-                width: 8,
-                height: 8,
+                width: 10,
+                height: 10,
                 borderRadius: "50%",
-                background: i === 1 ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.4)",
+                background: color,
               }}
             />
           ))}
