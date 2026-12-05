@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
   description:
     "Generate high-quality blogs, captions, scripts, and more with AI. Spray Scribe is your all-in-one AI content creation platform.",
+  verification: {
+    google: "25k35CW6bMLgw11YqNIv_z9AUs1BAxtFRK0R_-5GFGE",
+  },
   keywords: [
     "AI content generator",
     "blog generator",
