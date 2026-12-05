@@ -22,6 +22,11 @@ export const metadata: Metadata = {
     default: "Spray Scribe — AI Content Generation Platform",
     template: "%s | Spray Scribe",
   },
+  icons: {
+    icon: "/icon",
+    apple: "/apple-icon",
+    shortcut: "/icon",
+  },
   description:
     "Spray Scribe is a free AI content generation platform. Generate SEO blog posts, Instagram captions, YouTube descriptions with 30 SEO tags, product copy, video scripts, and code solutions in seconds. 10 free credits on signup.",
   verification: {
