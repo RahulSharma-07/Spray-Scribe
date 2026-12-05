@@ -5,33 +5,40 @@ import { getToken } from "next-auth/jwt";
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Get the JWT token — this runs in Edge runtime without importing Prisma/bcrypt
+  // NextAuth v5 uses __Secure-authjs.session-token in production (HTTPS)
+  // and authjs.session-token in development (HTTP)
   const token = await getToken({
     req,
     secret: process.env.AUTH_SECRET,
+    // Support both cookie names used by NextAuth v5
+    cookieName: req.url.startsWith("https")
+      ? "__Secure-authjs.session-token"
+      : "authjs.session-token",
   });
 
   const isLoggedIn = !!token;
-  const role = (token as any)?.role;
+  const role = (token as any)?.role as string | undefined;
 
-  const protectedRoutes = ["/dashboard", "/tools", "/library", "/settings", "/history", "/admin", "/chat", "/upgrade", "/checkout"];
-  const authRoutes      = ["/login", "/signup"];
+  const protectedPaths = ["/dashboard", "/tools", "/library", "/settings", "/history", "/admin", "/chat", "/upgrade", "/checkout"];
+  const authPaths      = ["/login", "/signup"];
 
-  const isProtected = protectedRoutes.some(route => pathname.startsWith(route));
-  const isAuthRoute  = authRoutes.some(route => pathname.startsWith(route));
+  const isProtected = protectedPaths.some(p => pathname.startsWith(p));
+  const isAuthPath  = authPaths.some(p => pathname === p || pathname.startsWith(p + "/"));
 
-  // Redirect unauthenticated users away from protected routes
+  // 1. Not logged in → send to login
   if (isProtected && !isLoggedIn) {
-    return NextResponse.redirect(new URL("/login", req.url));
+    const loginUrl = new URL("/login", req.url);
+    loginUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
-  // Force admins to admin panel if they try to access user-facing routes
-  if (isProtected && isLoggedIn && role === "ADMIN" && !pathname.startsWith("/admin")) {
+  // 2. Logged-in ADMIN trying to access non-admin protected routes → admin panel
+  if (isLoggedIn && role === "ADMIN" && isProtected && !pathname.startsWith("/admin")) {
     return NextResponse.redirect(new URL("/admin/dashboard", req.url));
   }
 
-  // Redirect already-logged-in users away from auth pages
-  if (isAuthRoute && isLoggedIn) {
+  // 3. Already logged in → skip auth pages
+  if (isAuthPath && isLoggedIn) {
     const destination = role === "ADMIN" ? "/admin/dashboard" : "/dashboard";
     return NextResponse.redirect(new URL(destination, req.url));
   }
