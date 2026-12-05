@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Terms of Service — Spray Scribe" };
+export const metadata: Metadata = {
+  title: "Terms of Service — Spray Scribe",
+  description: "Read Spray Scribe's terms of service. Understand your rights and responsibilities when using our AI content generation platform.",
+  alternates: { canonical: "https://spray-scribe.vercel.app/terms" },
+  robots: { index: true, follow: false },
+};
 
 export default function TermsPage() {
   return (

@@ -7,7 +7,18 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Features — Spray Scribe" };
+export const metadata: Metadata = {
+  title: "Features — Spray Scribe | AI Content Generation Tools",
+  description:
+    "Discover all 6 AI content tools: blog generator, Instagram captions, YouTube descriptions, product copy, video scripts, and code assistant. Built for creators, marketers, and developers.",
+  alternates: { canonical: "https://spray-scribe.vercel.app/features" },
+  openGraph: {
+    title: "Spray Scribe Features — 6 Powerful AI Content Tools",
+    description: "Blog generator, Instagram captions, YouTube suite, product copy, code assistant and more. All powered by AI.",
+    url: "https://spray-scribe.vercel.app/features",
+    type: "website",
+  },
+};
 
 const features = [
   {

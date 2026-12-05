@@ -2,7 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PenTool, Image, ShoppingBag, Youtube, Film, Code2, ArrowRight, Sparkles } from "lucide-react";
 
-export const metadata: Metadata = { title: "AI Tools — Spray Scribe" };
+export const metadata: Metadata = {
+  title: "AI Content Tools — Blog, Captions, YouTube, Code & More | Spray Scribe",
+  description:
+    "Explore Spray Scribe's 6 AI tools: Blog Generator, Instagram Caption Generator, YouTube Description Generator, Product Description Generator, YouTube Script Generator, and Code Assistant.",
+  alternates: { canonical: "https://spray-scribe.vercel.app/tools" },
+  keywords: [
+    "AI content tools", "blog generator", "Instagram caption generator",
+    "YouTube description generator", "product description AI",
+    "YouTube script generator", "AI code assistant", "free AI writing tools",
+  ],
+  openGraph: {
+    title: "6 AI Content Tools — Spray Scribe",
+    description: "Blog generator, Instagram captions, YouTube suite, product copy, code assistant — all free to try.",
+    url: "https://spray-scribe.vercel.app/tools",
+    type: "website",
+  },
+};
 
 const tools = [
   { href: "/tools/blog-generator", icon: PenTool, label: "Blog Generator", desc: "SEO-optimized blog posts with structured headings and compelling content.", color: "blue", credits: 3 },

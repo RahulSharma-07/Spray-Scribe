@@ -6,6 +6,24 @@ import {
 } from "lucide-react";
 import { FaqAccordion } from "@/app/(marketing)/FaqAccordion";
 import { HeroSection } from "@/app/(marketing)/HeroSection";
+import type { Metadata } from "next";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: "Spray Scribe — Free AI Content Generation Platform",
+  description:
+    "Generate SEO blog posts, Instagram captions, YouTube descriptions, product copy, video scripts, and code with AI. Free to start — 10 credits on signup, no credit card needed.",
+  alternates: {
+    canonical: "https://spray-scribe.vercel.app",
+  },
+  openGraph: {
+    title: "Spray Scribe — Free AI Content Generation Platform",
+    description:
+      "Generate SEO blog posts, Instagram captions, YouTube descriptions, product copy, video scripts, and code with AI. Free to start.",
+    url: "https://spray-scribe.vercel.app",
+    type: "website",
+  },
+};
 
 const tools = [
   { icon: PenTool,       label: "Blog Generator",       desc: "Full SEO blog posts with structured headings, keyword density, and a natural tone — not robotic filler.", href: "/tools/blog-generator",    accent: "text-violet-400", bg: "bg-violet-500/08 border-violet-500/15 hover:border-violet-500/30" },
@@ -29,8 +47,38 @@ const reviews = [
 ];
 
 export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Spray Scribe",
+    "url": "https://spray-scribe.vercel.app",
+    "description": "AI-powered content generation platform for blogs, Instagram captions, YouTube descriptions, product copy, video scripts, and code.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR",
+      "description": "10 free credits on signup"
+    },
+    "featureList": [
+      "AI Blog Generator",
+      "Instagram Caption Generator",
+      "YouTube Description Generator",
+      "YouTube Script Generator",
+      "Product Description Generator",
+      "AI Code Assistant",
+      "AI Chat Mode"
+    ]
+  };
+
   return (
     <div className="overflow-hidden">
+      <Script
+        id="json-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HeroSection />
 
       {/* Tools */}

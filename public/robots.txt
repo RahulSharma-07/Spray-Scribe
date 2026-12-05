@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Block private/admin areas from indexing
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /settings
+Disallow: /history
+Disallow: /library
+Disallow: /chat
+Disallow: /upgrade
+Disallow: /checkout
+
+# Sitemap location
+Sitemap: https://spray-scribe.vercel.app/sitemap.xml

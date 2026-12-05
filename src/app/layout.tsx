@@ -17,41 +17,72 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://spray-scribe.vercel.app"),
   title: {
     default: "Spray Scribe — AI Content Generation Platform",
     template: "%s | Spray Scribe",
   },
   description:
-    "Generate high-quality blogs, captions, scripts, and more with AI. Spray Scribe is your all-in-one AI content creation platform.",
+    "Spray Scribe is a free AI content generation platform. Generate SEO blog posts, Instagram captions, YouTube descriptions with 30 SEO tags, product copy, video scripts, and code solutions in seconds. 10 free credits on signup.",
   verification: {
     google: "25k35CW6bMLgw11YqNIv_z9AUs1BAxtFRK0R_-5GFGE",
   },
   keywords: [
     "AI content generator",
-    "blog generator",
-    "Instagram captions",
-    "YouTube script",
-    "content creation",
-    "AI writing tool",
+    "free AI writing tool",
+    "AI blog post generator",
+    "Instagram caption generator AI",
+    "YouTube description generator",
+    "YouTube script generator AI",
+    "product description generator",
+    "AI code assistant",
+    "SEO content generator",
+    "spray scribe",
+    "AI content creation platform",
+    "free content generator",
   ],
-  authors: [{ name: "Spray Scribe" }],
+  authors: [{ name: "Spray Scribe", url: "https://spray-scribe.vercel.app" }],
   creator: "Spray Scribe",
+  publisher: "Spray Scribe",
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: {
+    canonical: "https://spray-scribe.vercel.app",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sprayscribe.vercel.app",
-    title: "Spray Scribe — AI Content Generation Platform",
-    description: "Generate high-quality content with the power of AI",
+    url: "https://spray-scribe.vercel.app",
+    title: "Spray Scribe — Free AI Content Generation Platform",
+    description:
+      "Generate blogs, Instagram captions, YouTube descriptions, product copy, and code with AI. Free to start — no credit card needed.",
     siteName: "Spray Scribe",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Spray Scribe — AI Content Generation Platform",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Spray Scribe — AI Content Generation Platform",
-    description: "Generate high-quality content with the power of AI",
+    title: "Spray Scribe — Free AI Content Generation Platform",
+    description:
+      "Generate blogs, Instagram captions, YouTube descriptions, product copy, and code with AI. Free to start.",
+    images: ["/og-image.png"],
+    creator: "@sprayscribe",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

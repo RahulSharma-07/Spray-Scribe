@@ -3,7 +3,18 @@ import Link from "next/link";
 import { CheckCircle2, X, Sparkles, Zap, ArrowRight } from "lucide-react";
 import { Magnetic } from "@/components/ui/magnetic";
 
-export const metadata: Metadata = { title: "Pricing — Spray Scribe" };
+export const metadata: Metadata = {
+  title: "Pricing — Spray Scribe | Free AI Content Generator Plans",
+  description:
+    "Start free with 10 credits. Upgrade to Pro (₹50/month) or Enterprise (₹250/month) for more AI-generated content. No credit card required to start.",
+  alternates: { canonical: "https://spray-scribe.vercel.app/pricing" },
+  openGraph: {
+    title: "Spray Scribe Pricing — Free AI Content Generation Plans",
+    description: "Start free with 10 credits. Pro from ₹50/month. No credit card needed.",
+    url: "https://spray-scribe.vercel.app/pricing",
+    type: "website",
+  },
+};
 
 const plans = [
   {

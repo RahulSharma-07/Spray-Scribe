@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Privacy Policy — Spray Scribe" };
+export const metadata: Metadata = {
+  title: "Privacy Policy — Spray Scribe",
+  description: "Read Spray Scribe's privacy policy. Learn how we collect, use, and protect your data when you use our AI content generation platform.",
+  alternates: { canonical: "https://spray-scribe.vercel.app/privacy" },
+  robots: { index: true, follow: false },
+};
 
 export default function PrivacyPage() {
   return (
