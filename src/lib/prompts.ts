@@ -1,20 +1,28 @@
+// Helper — build a length instruction string for prompts
+function lengthInstruction(customLength: string, fallback: string): string {
+  if (customLength && customLength.trim()) {
+    return `User requested length: ${customLength.trim()}. Write to match this as closely as possible.`;
+  }
+  return fallback;
+}
+
 export const BLOG_PROMPT = (
   topic: string,
   tone: string,
-  length: string,
-  language: string
+  language: string,
+  customLength: string = ""
 ) => `You are an expert blog writer. Write a comprehensive, engaging blog post.
 
 Topic: ${topic}
 Tone: ${tone}
-Length: ${length === "short" ? "400-600 words" : length === "medium" ? "800-1200 words" : "1500-2000 words"}
 Language: ${language}
+${lengthInstruction(customLength, "Length: Write as long as the topic naturally requires. Quality over quantity.")}
 
 Requirements:
 - Start with a compelling title (H1)
-- Write an engaging introduction
-- Use H2/H3 subheadings to structure content
-- Include practical insights and examples
+- Write an engaging introduction that hooks the reader
+- Use H2/H3 subheadings to structure content clearly
+- Include practical insights, examples, and actionable tips
 - End with a strong conclusion and call-to-action
 - Format using Markdown
 - Match the specified tone throughout
@@ -46,20 +54,22 @@ export const PRODUCT_DESCRIPTION_PROMPT = (
   productName: string,
   features: string,
   audience: string,
-  tone: string
+  tone: string,
+  customLength: string = ""
 ) => `You are an expert e-commerce copywriter. Write a compelling product description.
 
 Product Name: ${productName}
 Key Features: ${features}
-Target Audience: ${audience}
+Target Audience: ${audience || "General buyers"}
 Tone: ${tone}
+${lengthInstruction(customLength, "Length: Write a complete, well-structured description. Let the product complexity guide the length.")}
 
 Requirements:
 - Start with an attention-grabbing headline
-- Write a compelling 2-3 sentence overview
+- Write a compelling overview paragraph
 - List key features as bullet points (use ✓ checkmarks)
-- Include a persuasive call-to-action
 - Highlight benefits, not just features
+- Include a persuasive call-to-action
 - Keep it scannable and conversion-focused
 
 Format the output clearly with sections.`;
@@ -69,65 +79,46 @@ export const YOUTUBE_DESCRIPTION_PROMPT = (
   topic: string,
   audience: string,
   tone: string,
-  descLength: string = "standard"
+  customLength: string = ""
 ) => {
-  const config =
-    descLength === "short" ? {
-      minWords: 180, maxWords: 240,
-      paragraphs: "3",
-      label: "180–240 words (Short ~1500 chars)",
-    } :
-    descLength === "detailed" ? {
-      minWords: 600, maxWords: 750,
-      paragraphs: "8–9",
-      label: "600–750 words (Detailed ~5000 chars)",
-    } : {
-      minWords: 380, maxWords: 450,
-      paragraphs: "5–6",
-      label: "380–450 words (Standard ~3000 chars)",
-    };
-
-  // Extract the primary keyword — first 3 meaningful words of the title
   const primaryKeyword = title.trim();
+  const lengthRule = customLength && customLength.trim()
+    ? `Description Body Length: User requested "${customLength.trim()}". Write the description body to match this length.`
+    : `Description Body Length: Write as much as the topic needs to be fully informative and SEO-rich. No artificial limit.`;
 
-  return `You are a YouTube SEO expert. Your output will be graded by VidIQ and TubeBuddy. Follow every rule exactly to achieve a 70+ SEO score.
+  return `You are a YouTube SEO expert. Output ALL 6 sections below in this exact order.
 
 Video Title: ${title}
 Topic: ${topic}
 Target Audience: ${audience || "General viewers"}
 Tone: ${tone}
+${lengthRule}
 
 ════════════════════════════════════
-SECTION 1 — 📌 HOOK (first 150 characters of the description)
+SECTION 1 — 📌 HOOK
 ════════════════════════════════════
-CRITICAL: The very first sentence of this hook MUST contain the exact phrase or close variation of: "${primaryKeyword}"
-YouTube and VidIQ score the first 150 characters for keyword presence — this is the highest-weighted SEO factor.
-
-Write exactly 3 lines:
-Line 1 (most important): Start with or immediately include "${primaryKeyword}" — make it the first 10 words
-Line 2: State the single biggest benefit the viewer will get from watching
-Line 3: A compelling reason to watch right now
+Write exactly 3 punchy lines shown before "Show More".
+Line 1: Must contain the primary keyword from "${primaryKeyword}" naturally in the first 10 words.
+Line 2: State the biggest benefit the viewer will get.
+Line 3: A compelling reason they must watch right now.
 
 ════════════════════════════════════
-SECTION 2 — 📺 DESCRIPTION BODY (${config.minWords}–${config.maxWords} words ONLY)
+SECTION 2 — 📺 DESCRIPTION BODY
 ════════════════════════════════════
-Write exactly ${config.paragraphs} paragraphs of 3–5 sentences each.
-Hard limit: STOP at ${config.maxWords} words. Do NOT exceed ${config.maxWords} words.
-
-SEO requirements (each one increases the VidIQ score):
-- Paragraph 1: Restate "${primaryKeyword}" naturally within the first 2 sentences — this reinforces keyword signals
-- Paragraph 2–${config.paragraphs === "3" ? "2" : config.paragraphs}: Cover key aspects of "${topic}" — use related keyword phrases like "how to ${topic}", "best ${topic} tips", "complete guide to ${topic}"
-- Mid-body: Include exactly this line: "Drop a comment below and let me know your thoughts — I read every single one."
-- Use natural long-tail keyword phrases in every paragraph (3–5 word phrases related to the topic)
+Write a detailed, keyword-rich description body.
+- Opening paragraph addresses ${audience || "the viewer"} directly
+- Cover key aspects of: ${topic}
+- Weave high-volume search keywords naturally — no stuffing
+- Include somewhere: "Drop a comment below and let me know your thoughts — I read every single one."
 - Tone: ${tone}
-- Final paragraph: "If you found this helpful, hit the Subscribe button and ring the 🔔 bell so you never miss a video. Give this video a 👍 like — it really helps the channel grow!"
+- Final paragraph: strong CTA to subscribe, like, and turn on the bell
+${customLength ? `- Target length: ${customLength}` : "- Write as much as naturally needed for good SEO coverage"}
 
 ════════════════════════════════════
 SECTION 3 — ⏱️ TIMESTAMPS
 ════════════════════════════════════
-Write exactly 8 timestamps. Timestamps signal chapter structure to YouTube which boosts search visibility.
-0:00 - Introduction
-[7 more realistic chapters for "${topic}"]
+Write exactly 8 realistic chapter timestamps based on "${topic}".
+Format: 0:00 - Introduction [then 7 more based on topic]
 
 ════════════════════════════════════
 SECTION 4 — 🔗 LINKS & RESOURCES
@@ -143,32 +134,28 @@ SECTION 4 — 🔗 LINKS & RESOURCES
 ════════════════════════════════════
 SECTION 5 — 🏷️ SEO TAGS
 ════════════════════════════════════
-Write exactly 30 tags on ONE comma-separated line.
-IMPORTANT for high SEO score: At least 8 tags must contain words from the title "${title}".
-Mix:
-- 8 short-tail (1–2 words, include the main topic word)
-- 14 long-tail (3–6 words, include "how to", "best", "tips", "guide" variations)
-- 8 question-based (how/what/why/when + topic)
+Exactly 30 tags on ONE comma-separated line.
+Mix: 8 short-tail, 14 long-tail, 8 question-based (how/what/why/when).
+All must relate to: ${title}
 No generic tags like "video", "youtube", "watch".
 
 ════════════════════════════════════
 SECTION 6 — #️⃣ HASHTAGS
 ════════════════════════════════════
-Write exactly 15 hashtags on ONE line. (YouTube displays best with 3–15 hashtags — more can hurt ranking.)
-First 3 = broad high-traffic. Next 8 = niche for "${topic}". Last 4 = medium-reach.
-No spaces within hashtags. Each starts with #.
+Exactly 15 hashtags on ONE line.
+First 3 = highest-traffic broad. Next 8 = niche for ${topic}. Last 4 = medium-reach.
+Each starts with #. No spaces within hashtags.
 
 ════════════════════════════════════
 RULES
 ════════════════════════════════════
-1. Sections in order: 1 → 2 → 3 → 4 → 5 → 6
-2. Section 1: First sentence MUST contain "${primaryKeyword}"
-3. Section 2: ${config.minWords}–${config.maxWords} words — hard stop at ${config.maxWords}
-4. Section 3: exactly 8 timestamps
-5. Section 5: exactly 30 tags, one line
-6. Section 6: exactly 15 hashtags, one line
-7. No commentary outside sections
-8. Start immediately with "SECTION 1 — 📌 HOOK"`;
+1. Output ALL 6 sections in ORDER: 1 → 2 → 3 → 4 → 5 → 6
+2. Section 1: first sentence MUST contain "${primaryKeyword}"
+3. Section 3: exactly 8 timestamps
+4. Section 5: exactly 30 tags on one line
+5. Section 6: exactly 15 hashtags on one line
+6. No commentary outside the 6 sections
+7. Start immediately with "SECTION 1 — 📌 HOOK"`;
 };
 
 export const YOUTUBE_SCRIPT_PROMPT = (
@@ -176,52 +163,54 @@ export const YOUTUBE_SCRIPT_PROMPT = (
   topic: string,
   videoType: string,
   tone: string,
-  length: string
+  customLength: string = ""
 ) => `You are an expert YouTube scriptwriter. Write a viral-ready YouTube script.
 
 Video Title: ${title}
 Topic: ${topic}
 Video Type: ${videoType}
 Tone: ${tone}
-Length: ${length === "short" ? "3-5 minutes" : length === "medium" ? "8-12 minutes" : "15-20 minutes"}
+${lengthInstruction(customLength, "Length: Write a complete, well-paced script. Let the content and video type guide the natural length.")}
 
 Structure the script with these EXACT sections:
 
 ## 🎣 HOOK (First 15 seconds)
-[Write an attention-grabbing opening statement]
+[Write an attention-grabbing opening that makes viewers stay]
 
 ## 📖 INTRO
-[Introduce yourself and what viewers will learn]
+[Introduce yourself and what viewers will learn/see]
 
 ## 📚 MAIN CONTENT
-[Main educational/entertaining content with clear structure]
+[The core content — well structured, engaging, matches the video type]
 
 ## 💬 ENGAGEMENT PROMPTS
-[2-3 questions or prompts to boost engagement]
+[2-3 natural questions or prompts to boost comments and watch time]
 
 ## 📣 CALL TO ACTION
-[Clear CTA for subscription, likes, comments]
+[Clear CTA for subscription, likes, and comments]
 
 ## 👋 OUTRO
-[Wrap up and tease next video]
+[Wrap up warmly and tease the next video]
 
-Make it conversational, engaging, and suitable for the specified tone.`;
+Make it conversational, engaging, and perfectly suited to the ${tone} tone and ${videoType} format.`;
 
 export const CODE_ASSISTANT_PROMPT = (
   problem: string,
   language: string,
-  complexity: string
+  complexity: string,
+  customLength: string = ""
 ) => `You are an expert software engineer and code mentor. Help solve the following coding problem.
 
 Problem/Question: ${problem}
 Programming Language: ${language}
-Complexity Level: ${complexity || "intermediate"}
+Complexity Level: ${complexity || "Intermediate"}
+${lengthInstruction(customLength, "Response Detail: Provide a thorough, complete answer. Include all necessary explanation.")}
 
 Provide:
 
 ## 💻 CODE SOLUTION
 \`\`\`${language.toLowerCase()}
-// Your clean, well-commented code here
+// Clean, well-commented, production-quality code
 \`\`\`
 
 ## 📖 EXPLANATION

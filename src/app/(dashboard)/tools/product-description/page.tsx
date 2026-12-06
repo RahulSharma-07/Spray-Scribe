@@ -10,15 +10,16 @@ const tones = [
   "Confident", "Empathetic", "Trendy",
 ];
 
-const selectClass = "w-full px-4 py-3 rounded-xl bg-gray-900 border border-white/10 text-white focus:outline-none focus:border-blue-500/50 transition-all text-sm appearance-none cursor-pointer";
-const inputClass = "w-full px-4 py-3 rounded-xl bg-white/05 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-all text-sm";
+const selectClass = "w-full px-4 py-3 rounded-xl bg-gray-900 border border-white/10 text-white focus:outline-none focus:border-teal-500/50 transition-all text-sm appearance-none cursor-pointer";
+const inputClass  = "w-full px-4 py-3 rounded-xl bg-white/05 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-500/50 transition-all text-sm";
 
 export default function ProductDescriptionPage() {
-  const [productName, setProductName] = useState("");
-  const [features, setFeatures] = useState("");
-  const [audience, setAudience] = useState("");
-  const [tone, setTone] = useState("Persuasive");
-  const [output, setOutput] = useState("");
+  const [productName,  setProductName]  = useState("");
+  const [features,     setFeatures]     = useState("");
+  const [audience,     setAudience]     = useState("");
+  const [tone,         setTone]         = useState("Persuasive");
+  const [customLength, setCustomLength] = useState("");
+  const [output,       setOutput]       = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
 
   const inputPanel = (
@@ -35,6 +36,7 @@ export default function ProductDescriptionPage() {
           className={inputClass}
         />
       </div>
+
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1.5">
           Key Features / Details <span className="text-red-400">*</span>
@@ -43,10 +45,11 @@ export default function ProductDescriptionPage() {
           value={features}
           onChange={(e) => setFeatures(e.target.value)}
           rows={4}
-          placeholder={`What makes your product special? List features:\n- Lightweight & portable\n- 100% organic ingredients\n- Available in 5 colors\n- Perfect for daily use`}
+          placeholder={`What makes your product special? List features:\n- Lightweight & portable\n- 100% organic ingredients\n- Available in 5 colors`}
           className={`${inputClass} resize-none`}
         />
       </div>
+
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-1.5">Who is it for?</label>
@@ -54,7 +57,7 @@ export default function ProductDescriptionPage() {
             type="text"
             value={audience}
             onChange={(e) => setAudience(e.target.value)}
-            placeholder="e.g. busy moms, college students, gift buyers..."
+            placeholder="e.g. busy moms, college students..."
             className={inputClass}
           />
         </div>
@@ -65,6 +68,21 @@ export default function ProductDescriptionPage() {
           </select>
         </div>
       </div>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          Preferred Length{" "}
+          <span className="text-gray-500 font-normal text-xs">(optional — e.g. "100 words", "short", "detailed")</span>
+        </label>
+        <input
+          type="text"
+          value={customLength}
+          onChange={(e) => setCustomLength(e.target.value)}
+          placeholder="Leave empty for AI to decide — or type e.g. 150 words"
+          className={inputClass}
+        />
+      </div>
+
       <div className="p-3 rounded-xl bg-green-500/08 border border-green-500/15">
         <p className="text-xs font-semibold text-green-400 mb-1">🛍️ Works great for</p>
         <p className="text-xs text-gray-400">Amazon, Shopify, Etsy, Instagram shop, Meesho, Flipkart — any platform</p>
@@ -81,7 +99,7 @@ export default function ProductDescriptionPage() {
       inputPanel={inputPanel}
       onGenerate={async () => {
         if (!productName.trim() || !features.trim()) throw new Error("Please fill in product name and features");
-        return { input: { productName, features, audience, tone } };
+        return { input: { productName, features, audience, tone, customLength: customLength.trim() } };
       }}
       output={output}
       setOutput={setOutput}

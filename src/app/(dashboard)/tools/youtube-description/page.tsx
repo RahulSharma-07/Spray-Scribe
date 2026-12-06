@@ -10,22 +10,16 @@ const tones = [
   "Trendy", "Heartfelt", "Bold", "Friendly", "Hype",
 ];
 
-const descLengths = [
-  { value: "short",    label: "Short",    chars: "~1500 chars", detail: "Quick & punchy" },
-  { value: "standard", label: "Standard", chars: "~3000 chars", detail: "Balanced & complete" },
-  { value: "detailed", label: "Detailed", chars: "~5000 chars", detail: "Max SEO coverage" },
-];
-
-const selectClass = "w-full px-4 py-3 rounded-xl bg-gray-900 border border-white/10 text-white focus:outline-none focus:border-blue-500/50 transition-all text-sm appearance-none cursor-pointer";
-const inputClass  = "w-full px-4 py-3 rounded-xl bg-white/05 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-all text-sm";
+const selectClass = "w-full px-4 py-3 rounded-xl bg-gray-900 border border-white/10 text-white focus:outline-none focus:border-teal-500/50 transition-all text-sm appearance-none cursor-pointer";
+const inputClass  = "w-full px-4 py-3 rounded-xl bg-white/05 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-500/50 transition-all text-sm";
 
 export default function YoutubeDescriptionPage() {
-  const [title,       setTitle]       = useState("");
-  const [topic,       setTopic]       = useState("");
-  const [audience,    setAudience]    = useState("");
-  const [tone,        setTone]        = useState("Educational");
-  const [descLength,  setDescLength]  = useState("standard");
-  const [output,      setOutput]      = useState("");
+  const [title,        setTitle]        = useState("");
+  const [topic,        setTopic]        = useState("");
+  const [audience,     setAudience]     = useState("");
+  const [tone,         setTone]         = useState("Educational");
+  const [customLength, setCustomLength] = useState("");
+  const [output,       setOutput]       = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
 
   const inputPanel = (
@@ -51,34 +45,9 @@ export default function YoutubeDescriptionPage() {
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           rows={3}
-          placeholder="Briefly describe what your video covers, the main points, and what viewers will learn or enjoy..."
+          placeholder="Briefly describe what your video covers, main points, what viewers will learn..."
           className={`${inputClass} resize-none`}
         />
-      </div>
-
-      {/* Description Length Selector */}
-      <div>
-        <label className="block text-sm font-medium text-gray-300 mb-2">
-          Description Length
-        </label>
-        <div className="grid grid-cols-3 gap-2">
-          {descLengths.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => setDescLength(opt.value)}
-              className={`flex flex-col items-center gap-0.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
-                descLength === opt.value
-                  ? "bg-blue-500/15 border-blue-500/50 text-blue-300"
-                  : "bg-white/03 border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              <span className="font-bold">{opt.label}</span>
-              <span className={`text-[10px] font-normal ${descLength === opt.value ? "text-blue-400/80" : "text-gray-600"}`}>{opt.chars}</span>
-              <span className={`text-[9px] font-normal ${descLength === opt.value ? "text-blue-400/60" : "text-gray-700"}`}>{opt.detail}</span>
-            </button>
-          ))}
-        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -100,6 +69,20 @@ export default function YoutubeDescriptionPage() {
         </div>
       </div>
 
+      <div>
+        <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          Description Length{" "}
+          <span className="text-gray-500 font-normal text-xs">(optional — e.g. "200 words", "500 words", "long")</span>
+        </label>
+        <input
+          type="text"
+          value={customLength}
+          onChange={(e) => setCustomLength(e.target.value)}
+          placeholder="Leave empty for AI to decide — or type e.g. 300 words"
+          className={inputClass}
+        />
+      </div>
+
       <div className="p-3 rounded-xl bg-red-500/08 border border-red-500/15">
         <p className="text-xs font-semibold text-red-400 mb-1">📺 What you'll get</p>
         <p className="text-xs text-gray-400">Hook · Description body · Timestamps · Links · 30 SEO tags · 20 hashtags</p>
@@ -116,7 +99,7 @@ export default function YoutubeDescriptionPage() {
       inputPanel={inputPanel}
       onGenerate={async () => {
         if (!title.trim() || !topic.trim()) throw new Error("Please fill in the title and video topic");
-        return { input: { title, topic, audience, tone, descLength } };
+        return { input: { title, topic, audience, tone, customLength: customLength.trim() } };
       }}
       output={output}
       setOutput={setOutput}

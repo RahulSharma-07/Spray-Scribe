@@ -13,22 +13,17 @@ const videoTypes = [
   "Tutorial / How-To", "Vlog", "Product Review", "Listicle (Top 10 / Best of)", "Story Time",
   "Educational / Explainer", "React & Commentary", "Challenge", "Day in My Life", "Motivational Talk",
 ];
-const lengths = [
-  { value: "short", label: "Short (3-5 min)" },
-  { value: "medium", label: "Medium (8-12 min)" },
-  { value: "long", label: "Long (15-20 min)" },
-];
 
-const selectClass = "w-full px-4 py-3 rounded-xl bg-gray-900 border border-white/10 text-white focus:outline-none focus:border-blue-500/50 transition-all text-sm appearance-none cursor-pointer";
-const inputClass = "w-full px-4 py-3 rounded-xl bg-white/05 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-all text-sm";
+const selectClass = "w-full px-4 py-3 rounded-xl bg-gray-900 border border-white/10 text-white focus:outline-none focus:border-teal-500/50 transition-all text-sm appearance-none cursor-pointer";
+const inputClass  = "w-full px-4 py-3 rounded-xl bg-white/05 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-500/50 transition-all text-sm";
 
 export default function YoutubeScriptPage() {
-  const [title, setTitle] = useState("");
-  const [topic, setTopic] = useState("");
-  const [videoType, setVideoType] = useState("Tutorial / How-To");
-  const [tone, setTone] = useState("Energetic");
-  const [length, setLength] = useState("medium");
-  const [output, setOutput] = useState("");
+  const [title,        setTitle]        = useState("");
+  const [topic,        setTopic]        = useState("");
+  const [videoType,    setVideoType]    = useState("Tutorial / How-To");
+  const [tone,         setTone]         = useState("Energetic");
+  const [customLength, setCustomLength] = useState("");
+  const [output,       setOutput]       = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
 
   const inputPanel = (
@@ -45,6 +40,7 @@ export default function YoutubeScriptPage() {
           className={inputClass}
         />
       </div>
+
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1.5">
           Key Points to Cover <span className="text-red-400">*</span>
@@ -57,6 +53,7 @@ export default function YoutubeScriptPage() {
           className={`${inputClass} resize-none`}
         />
       </div>
+
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-1.5">Video Type</label>
@@ -71,23 +68,24 @@ export default function YoutubeScriptPage() {
           </select>
         </div>
       </div>
+
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1.5">Script Length</label>
-        <div className="grid grid-cols-3 gap-2">
-          {lengths.map((l) => (
-            <button
-              key={l.value}
-              onClick={() => setLength(l.value)}
-              className={`py-2.5 px-3 rounded-xl text-xs font-medium border transition-all ${
-                length === l.value
-                  ? "bg-blue-500/20 border-blue-500/40 text-blue-300"
-                  : "bg-white/05 border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
+        <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          Script Length{" "}
+          <span className="text-gray-500 font-normal text-xs">(optional — e.g. "5 minutes", "10 min", "short", "long")</span>
+        </label>
+        <input
+          type="text"
+          value={customLength}
+          onChange={(e) => setCustomLength(e.target.value)}
+          placeholder="Leave empty for AI to decide — or type e.g. 8 minutes"
+          className={inputClass}
+        />
+      </div>
+
+      <div className="p-3 rounded-xl bg-orange-500/08 border border-orange-500/15">
+        <p className="text-xs font-semibold text-orange-400 mb-1">🎬 Script includes</p>
+        <p className="text-xs text-gray-400">Hook · Intro · Main content · Engagement prompts · CTA · Outro</p>
       </div>
     </div>
   );
@@ -101,7 +99,7 @@ export default function YoutubeScriptPage() {
       inputPanel={inputPanel}
       onGenerate={async () => {
         if (!title.trim() || !topic.trim()) throw new Error("Please fill in the title and key points");
-        return { input: { title, topic, videoType, tone, length } };
+        return { input: { title, topic, videoType, tone, customLength: customLength.trim() } };
       }}
       output={output}
       setOutput={setOutput}

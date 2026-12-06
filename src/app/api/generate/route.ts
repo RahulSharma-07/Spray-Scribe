@@ -51,7 +51,7 @@ export async function POST(req: Request) {
 
     switch (toolType) {
       case "BLOG_GENERATOR":
-        prompt = BLOG_PROMPT(input.topic, input.tone, input.length, input.language);
+        prompt = BLOG_PROMPT(input.topic, input.tone, input.language, input.customLength ?? "");
         title = `Blog: ${input.topic}`;
         break;
       case "INSTAGRAM_CAPTION":
@@ -59,81 +59,32 @@ export async function POST(req: Request) {
         title = `Caption: ${input.topic}`;
         break;
       case "PRODUCT_DESCRIPTION":
-        prompt = PRODUCT_DESCRIPTION_PROMPT(input.productName, input.features, input.audience, input.tone);
+        prompt = PRODUCT_DESCRIPTION_PROMPT(input.productName, input.features, input.audience, input.tone, input.customLength ?? "");
         title = `Product: ${input.productName}`;
         break;
       case "YOUTUBE_DESCRIPTION":
-        prompt = YOUTUBE_DESCRIPTION_PROMPT(input.title, input.topic, input.audience, input.tone, input.descLength as string);
+        prompt = YOUTUBE_DESCRIPTION_PROMPT(input.title, input.topic, input.audience, input.tone, input.customLength ?? "");
         title = `YouTube: ${input.title}`;
         break;
       case "YOUTUBE_SCRIPT":
-        prompt = YOUTUBE_SCRIPT_PROMPT(input.title, input.topic, input.videoType, input.tone, input.length);
+        prompt = YOUTUBE_SCRIPT_PROMPT(input.title, input.topic, input.videoType, input.tone, input.customLength ?? "");
         title = `Script: ${input.title}`;
         break;
       case "CODE_ASSISTANT":
-        prompt = CODE_ASSISTANT_PROMPT(input.problem, input.language, input.complexity);
+        prompt = CODE_ASSISTANT_PROMPT(input.problem, input.language, input.complexity, input.customLength ?? "");
         title = `Code: ${input.problem.slice(0, 50)}`;
         break;
       default:
         return NextResponse.json({ error: "Invalid tool type" }, { status: 400 });
     }
 
-    // Call Groq
+    // Call Groq — use 4000 tokens for all tools (no fixed limits since user controls length)
     const completion = await groq.chat.completions.create({
       model: process.env.GROQ_MODEL ?? "qwen/qwen3.8-27b",
       messages: [{ role: "user", content: prompt }],
-      max_tokens: toolType === "YOUTUBE_DESCRIPTION"
-        ? (input.descLength === "short" ? 2000 : input.descLength === "detailed" ? 6000 : 3500)
-        : 2048,
+      max_tokens: 4000,
     });
-    let output = completion.choices[0]?.message?.content ?? "";
-
-    // For YouTube descriptions, enforce the description body word limit server-side.
-    // The model often ignores prompt-level word caps, so we trim Section 2 here.
-    if (toolType === "YOUTUBE_DESCRIPTION") {
-      const maxWords =
-        input.descLength === "short"    ? 240 :
-        input.descLength === "detailed" ? 750 :
-                                          450; // standard
-
-      // Find Section 2 start and end markers
-      const sec2Start = output.search(/SECTION 2[^\n]*\n/i);
-      const sec2HeaderMatch = output.match(/SECTION 2[^\n]*\n/i);
-      const sec3Start = output.search(/SECTION 3/i);
-
-      if (sec2Start !== -1 && sec2HeaderMatch && sec3Start !== -1) {
-        const headerEnd = sec2Start + sec2HeaderMatch[0].length;
-        const bodyText  = output.slice(headerEnd, sec3Start);
-        const words     = bodyText.split(/(\s+)/); // split preserving whitespace tokens
-        const wordTokens = bodyText.match(/\S+/g) ?? [];
-
-        if (wordTokens.length > maxWords) {
-          // Rebuild body with exactly maxWords words
-          let count = 0;
-          let truncated = "";
-          for (const token of words) {
-            if (/\S/.test(token)) {
-              if (count >= maxWords) break;
-              count++;
-            }
-            truncated += token;
-          }
-          // Trim trailing incomplete sentence and add ellipsis
-          truncated = truncated.trimEnd();
-          if (!truncated.endsWith(".") && !truncated.endsWith("!") && !truncated.endsWith("?")) {
-            const lastPeriod = Math.max(
-              truncated.lastIndexOf("."),
-              truncated.lastIndexOf("!"),
-              truncated.lastIndexOf("?")
-            );
-            if (lastPeriod > truncated.length * 0.7) {
-              truncated = truncated.slice(0, lastPeriod + 1);
-            }
-          }
-          output = output.slice(0, headerEnd) + truncated + "\n\n" + output.slice(sec3Start);
-        }
-      }
-    }
+    const output = completion.choices[0]?.message?.content ?? "";
 
     // Deduct credits & log usage (atomic-ish)
     await prisma.$transaction([
