@@ -58,8 +58,8 @@ export default function UpgradePage() {
   const { data: session } = useSession();
   const currentPlan = ((session?.user as any)?.plan ?? "FREE") as string;
 
-  const handleSelectPlan = (_planKey: string) => {
-    router.push("/checkout");
+  const handleSelectPlan = (planKey: string) => {
+    router.push(`/checkout?plan=${planKey}`);
   };
 
   return (
