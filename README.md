@@ -44,7 +44,7 @@ Spray Scribe is a full-stack SaaS with 6 AI content tools, a credit billing syst
 
 **Admin panel**
 - Revenue dashboard — MRR, ARR, conversion rate, top customers, transaction log
-- User table — edit credits, change plan, gift credits, toggle admin role
+- User table — gift credits, toggle admin role
 - Coupon manager — create codes with expiry dates and max-use limits
 - Promo banner system — site-wide announcement bar, one click to activate
 - Plan & pricing editor — change prices and credit allocations from the UI
