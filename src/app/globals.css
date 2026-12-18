@@ -2,11 +2,11 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap");
-
 /* ── DESIGN TOKENS — Teal + Amber + Rose palette ── */
 @layer base {
   :root {
+    --font-inter: Inter;
+    --font-outfit: Outfit;
     --background: 20 14% 4%;
     --foreground: 40 20% 96%;
     --card: 20 12% 7%;
